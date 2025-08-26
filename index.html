@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="assets/icon-180.png">
+  <title>Snake Retro</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app">
+    <header>
+      <div>
+        <h1>Snake Retro</h1>
+        <div class="meta">Puntos: <b id="score">0</b> · Mejor: <b id="best">0</b></div>
+      </div>
+      <div class="toolbar">
+        <button id="pauseTop" class="btn">▶︎</button>
+      </div>
+    </header>
+    <main><canvas id="game" width="320" height="480"></canvas></main>
+    <div class="controls">
+      <button id="btnUp" class="btn pad" style="grid-area:up">▲</button>
+      <button id="btnLeft" class="btn pad" style="grid-area:left">◀︎</button>
+      <button id="btnPause" class="btn pad btn--accent" style="grid-area:mid">▶︎</button>
+      <button id="btnRight" class="btn pad" style="grid-area:right">▶︎</button>
+      <button id="btnDown" class="btn pad" style="grid-area:down">▼</button>
+    </div>
+  </div>
+
+  <div id="screenStart" class="screen">
+    <div class="card">
+      <h2>Snake Retro</h2>
+      <p>Pixel‑art minimal • Wrap‑around • Banana x2 • Iniciales en récord</p>
+      <div class="scores">
+        <h4>Historial</h4>
+        <div class="scores-grid">
+          <div>
+            <h4>Recientes</h4>
+            <ul id="scoresRecentList"></ul>
+          </div>
+          <div>
+            <h4>Top 10</h4>
+            <ul id="scoresTopList"></ul>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;gap:10px;justify-content:center;margin-top:12px">
+        <button id="btnStart" class="btn btn--accent">Iniciar partida</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="modalOver" class="modal hidden">
+    <div class="card">
+      <h3>¡Game Over!</h3>
+      <p>Puntaje: <b id="finalScore">0</b></p>
+      <div style="display:flex;gap:10px;justify-content:center">
+        <button id="btnRetry" class="btn btn--accent" onclick="SnakeRetro.newGame()">Nueva partida</button>
+        <button id="btnHome" class="btn" onclick="document.getElementById('screenStart').classList.remove('hidden');document.getElementById('modalOver').classList.add('hidden');">Inicio</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="modalRecord" class="modal hidden">
+    <div class="card">
+      <h3>¡Nuevo récord!</h3>
+      <p>Puntaje: <b id="recordScore">0</b></p>
+      <div style="display:flex;gap:8px;justify-content:center;margin:10px 0 14px">
+        <input id="initials" maxlength="3" inputmode="latin" autocapitalize="characters" autocomplete="off"
+          style="text-transform:uppercase;width:90px;text-align:center;font-weight:800;font-size:20px;padding:8px 10px;border-radius:10px;border:1px solid var(--border);background:#0b141c;color:var(--text)" />
+      </div>
+      <div style="display:flex;gap:10px;justify-content:center">
+        <button id="btnSaveRecord" class="btn btn--accent">Guardar</button>
+        <button id="btnSkipRecord" class="btn">Saltar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js'));
+    }
+    document.getElementById('btnStart').addEventListener('click', ()=> { window.SnakeRetro.newGame(); });
+  </script>
+</body>
+</html>

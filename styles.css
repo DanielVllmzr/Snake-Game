@@ -1,0 +1,28 @@
+:root{
+  --bg:#0a0e12; --panel:#0e151c; --text:#eaf7ff; --accent:#00ff88; --border:#1a2732; --radius:12px; --touch:56px;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display",Segoe UI,Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;user-select:none}
+#app{display:grid;grid-template-rows:auto 1fr auto;height:100%}
+header{position:sticky;top:0;background:var(--panel);border-bottom:1px solid var(--border);padding:calc(10px + env(safe-area-inset-top)) 12px 10px;display:grid;grid-template-columns:1fr auto;align-items:end;gap:10px}
+h1{margin:0;font-size:20px;font-weight:800}
+.meta{font-size:13px}.meta b{color:var(--accent)}
+main{display:grid;place-items:center;padding:8px 10px}
+canvas#game{background:#0a121a;border-radius:12px;border:1px solid var(--border);image-rendering:pixelated;touch-action:none;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.controls{display:grid;place-items:center;grid-template-areas:'. up .''left mid right''. down .';gap:6px;padding:8px 0 calc(12px + env(safe-area-inset-bottom))}
+.pad{width:var(--touch);height:var(--touch);min-width:var(--touch);min-height:var(--touch)}
+.btn{padding:10px 14px;border-radius:12px;border:1px solid var(--border);background:#0c141b;color:var(--text);font-weight:700;font-size:15px;display:inline-flex;align-items:center;justify-content:center}
+.btn:active{transform:scale(.98)}
+.btn--accent{border-color:rgba(0,255,136,.35);box-shadow:0 4px 16px rgba(0,255,136,.18)}
+.screen,.modal{position:fixed;inset:0;display:grid;place-items:center;padding:24px;z-index:50}
+.screen::before,.modal::before{content:'';position:absolute;inset:0;background:rgba(0,0,0,.6);backdrop-filter:blur(8px)}
+.card{width:min(680px,92vw);position:relative;z-index:1;background:rgba(10,16,24,.96);border:1px solid var(--border);border-radius:12px;padding:20px;text-align:center}
+.hidden{display:none!important}
+.scores{margin-top:14px;background:#0b151d;border:1px solid var(--border);border-radius:12px;padding:12px;text-align:left}
+.scores-grid{display:grid;grid-template-columns:1fr;gap:12px}
+@media (min-width:520px){.scores-grid{grid-template-columns:1fr 1fr}}
+.scores h4{margin:0 0 8px;font-size:14px;opacity:.9}
+.scores ul{list-style:none;margin:0;padding:0}
+.scores li{display:flex;justify-content:space-between;font-size:13px;padding:6px 0;border-top:1px dashed rgba(255,255,255,.08)}
+.scores li:first-child{border-top:0}
